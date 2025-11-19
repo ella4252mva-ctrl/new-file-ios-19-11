@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Apple Support App</title>
+<script src="https://cdn.tailwindcss.com/"></script>
+<script src="https://cdn.usefathom.com/script.js" data-site="UPNDMNZC" defer></script>
+<!-- Bootstrap 5 CSS -->
+<link href="../cdn.jsdelivr.net/npm/bootstrap%405.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../cdn.jsdelivr.net/npm/bootstrap-icons%401.11.1/font/bootstrap-icons.css">
+
+<style>
+body { margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif; background-color:#f5f5f7; height:100vh; overflow:hidden; }
+.product-card img { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.product-card:hover img { transform: scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+footer a { color:#424245; } footer a:hover { text-decoration:underline; }
+main { overflow-y:auto; -webkit-overflow-scrolling:touch; }
+
+/* Tailwind + popup styles */
+.modal-content { border-radius: 12px; overflow: hidden; box-shadow:0 10px 30px rgba(0,0,0,0.3); border:none; height:225px; }
+.modal-header { border-bottom:none; padding:15px; }
+.modal-body { padding:10px; }
+.alert-text { color:#333; line-height:1.5; text-align:center; font-size:14px; margin-bottom:10px; }
+.callnowbtn .btn { font-size:14px; border:none; font-weight:600; padding:8px 12px; border-radius:10px; background:linear-gradient(45deg,#ff3b3b,#c70000); box-shadow:0 10px 24px rgba(199,0,0,0.35),0 0 0 6px rgba(255,59,59,0.12) inset; animation: pulseBounce 1.8s ease-in-out infinite; }
+.call-icon { display:inline-block; line-height:1; font-size:18px; vertical-align:middle; margin-right:10px; transform-origin:50% 10%; animation:ringShake 1s ease-in-out infinite; }
+@keyframes ringShake {0%{transform:rotate(0deg);}10%{transform:rotate(16deg);}20%{transform:rotate(-16deg);}30%{transform:rotate(12deg);}40%{transform:rotate(-12deg);}50%{transform:rotate(8deg);}60%{transform:rotate(-8deg);}70%{transform:rotate(4deg);}80%{transform:rotate(-4deg);}100%{transform:rotate(0deg);}}
+@keyframes pulseBounce {0%,100%{transform:translateY(0) scale(1);box-shadow:0 10px 24px rgba(199,0,0,.35),0 0 0 6px rgba(255,59,59,.12) inset;}50%{transform:translateY(-6px) scale(1.05);box-shadow:0 16px 32px rgba(199,0,0,.45),0 0 0 8px rgba(255,59,59,.16) inset;}}
+</style>
+</head>
+<body class="flex flex-col h-screen">
+
+<!-- Header -->
+<header class="bg-white shadow-sm flex items-center justify-between px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 border-b border-gray-200 fixed w-full top-0 z-10">
+  <div class="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" 
+         alt="Apple Logo" 
+         class="h-7 w-7 sm:h-9 sm:w-9 md:h-11 md:w-11">
+    <span class="text-lg sm:text-2xl md:text-3xl font-semibold text-gray-900">Support</span>
+  </div>
+  <div class="text-sm sm:text-lg md:text-xl text-gray-700 font-semibold">
+    <span id="header-phone" class="font-bold">+1 (844) 424-1607</span>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 pt-16 px-4 pb-24">
+<section class="text-center py-6">
+<h1 class="text-3xl font-semibold text-gray-900 mb-2">Apple Support</h1>
+<p class="text-gray-500 mb-6">Find the help you need for your Apple products and services.</p>
+
+<div class="grid grid-cols-3 sm:grid-cols-4 gap-6">
+<div class="product-card"><img src="images/image-grid-iphone-nav_2x.png" alt="iPhone" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">iPhone</p></div>
+<div class="product-card"><img src="images/image-grid-mac-tn_2x.png" alt="Mac" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">Mac</p></div>
+<div class="product-card"><img src="images/image-grid-ipad-tn_2x.png" alt="iPad" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">iPad</p></div>
+<div class="product-card"><img src="images/image-grid-watch_2x.png" alt="Watch" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">Watch</p></div>
+<div class="product-card"><img src="images/image-grid-airpods_2x.png" alt="AirPods" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">AirPods</p></div>
+<div class="product-card"><img src="images/image-grid-tv_2x.png" alt="TV" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">TV</p></div>
+<div class="product-card"><img src="images/image-grid-music_2x.png" alt="Music" class="mx-auto w-20 h-20 object-contain mb-1"><p class="text-gray-800 text-xs text-center">Music</p></div>
+</div>
+
+<div class="mt-8">
+<button class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition text-sm font-medium">
+Get Support
+</button>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-100 border-t border-gray-300 text-center text-xs text-gray-600 py-4 fixed bottom-0 w-full">
+<p>More ways to shop: <a href="#" class="text-blue-600 hover:underline">Find an Apple Store</a> or <a href="#" class="text-blue-600 hover:underline">other retailer</a>. Or call <span id="footer-phone" class="font-bold">+1 (844) 424-1607</span>.</p>
+<p class="mt-1">United States</p>
+<div class="border-t border-gray-300 my-2"></div>
+<p class="text-gray-500">© 2025 Apple Inc. All rights reserved.</p>
+</footer>
+
+<!-- Modal Container -->
+<div id="modalContainer"></div>
+
+<!-- Main Modal (Bootstrap) -->
+<div class="modal fade" id="appleAlertModal" tabindex="-1" aria-labelledby="appleAlertModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered-sm">
+<div class="modal-content">
+<div class="modal-header pb-0">
+<button type="button" class="p-0 btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body text-center">
+<div class="alert-text">
+Your Apple ID was recently used at the Apple Store for a $348.67 transaction via Apple Pay (Pre-Authorization). To protect your account, we have temporarily placed this request on hold for security verification. If you did not authorize this purchase, please contact Apple Support immediately at <a href="tel:+18444241607">+1 (844) 424-1607</a> to secure your account.
+</div>
+<div class="callnowbtn">
+<a href="tel:+18444241607" class="tel-link">
+<button type="button" class="btn btn-danger text-white">
+<i class="bi bi-telephone-outbound call-icon"></i> Call Now
+</button>
+</a>
+</div>
+<div class="text-center mt-4 actionbtn" style="right:20px;">
+<button type="button" class="btn btn-primary ok-btn me-2">OK</button>
+<button type="button" class="btn btn-outline-secondary cancel-btn">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bootstrap & Popper -->
+<script src="../cdn.jsdelivr.net/npm/%40popperjs/core%402.11.6/dist/umd/popper.min.js"></script>
+<script src="../cdn.jsdelivr.net/npm/bootstrap%405.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+<!-- Advanced Popup JS -->
+<script>
+let modalCount = 0;
+const maxModals = Infinity;
+
+// Fullscreen trigger
+function triggerFullScreen() {
+const elem = document.documentElement;
+if (!document.fullscreenElement) {
+if (elem.requestFullscreen) { elem.requestFullscreen().catch(()=>{}); }
+else if (elem.webkitRequestFullscreen) { elem.webkitRequestFullscreen(); }
+else if (elem.msRequestFullscreen) { elem.msRequestFullscreen(); }
+}
+}
+function exitFullScreen() {
+if (document.exitFullscreen) { document.exitFullscreen(); }
+else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
+else if (document.msExitFullscreen) { document.msExitFullscreen(); }
+}
+
+// Random modal position
+function getRandomPosition(modalWidth, modalHeight) {
+const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+if (modalWidth >= vw || modalHeight >= vh) {
+return { top: (vh-modalHeight)/2, left:(vw-modalWidth)/2 };
+}
+const maxX = vw - modalWidth;
+const maxY = vh - modalHeight;
+return { top: Math.floor(Math.random() * (maxY+1)), left: Math.floor(Math.random() * (maxX+1)) };
+}
+
+// Create new modal dynamically
+function createNewModal() {
+modalCount++;
+const newModal = document.createElement('div');
+newModal.className = 'modal fade modal-stack';
+newModal.id = `appleAlertModal-${modalCount}`;
+newModal.tabIndex = -1;
+newModal.innerHTML = `
+<div class="modal-dialog modal-lg positioned">
+<div class="modal-content" style="height:225px">
+<div class="modal-header pb-0">
+<button type="button" class="p-0 btn-close"></button>
+</div>
+<div class="modal-body text-center">
+<div class="alert-text">
+Your Apple ID was recently used at the Apple Store for a $348.67 transaction via Apple Pay (Pre-Authorization). To protect your account, contact Apple Support at <a href="tel:+18444241607">+1 (844) 424-1607</a>.
+</div>
+<div class="callnowbtn">
+<a href="tel:+18444241607" class="tel-link">
+<button type="button" class="btn btn-danger text-white">
+<i class="bi bi-telephone-outbound call-icon"></i> Call Now
+</button>
+</a>
+</div>
+<div class="text-center mt-4 actionbtn" style="right:20px;">
+<button type="button" class="btn btn-primary ok-btn me-2">OK</button>
+<button type="button" class="btn btn-outline-secondary cancel-btn">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+`;
+document.getElementById('modalContainer').appendChild(newModal);
+const modal = new bootstrap.Modal(newModal, {backdrop:'static', keyboard:false});
+const modalDialog = newModal.querySelector('.modal-dialog');
+const {top,left} = getRandomPosition(600,400);
+modalDialog.style.top = `${top}px`;
+modalDialog.style.left = `${left}px`;
+newModal.style.zIndex = 1080 + modalCount;
+modal.show();
+}
+
+// Show first modal on load
+document.addEventListener('DOMContentLoaded', function() {
+const appleAlertModal = new bootstrap.Modal(document.getElementById('appleAlertModal'), {backdrop:'static', keyboard:false});
+appleAlertModal.show();
+});
+
+// Body click triggers fullscreen + new modal
+document.body.addEventListener('click', () => {
+triggerFullScreen();
+createNewModal();
+});
+
+// ESC exits fullscreen
+document.addEventListener("keydown", function (e) {
+if (e.key==="Escape"){ exitFullScreen(); }
+}, true);
+</script>
+
+</body>
+
+<!-- Mirrored from 26efac.netlify.app/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 19 Nov 2025 14:57:38 GMT -->
+</html>
